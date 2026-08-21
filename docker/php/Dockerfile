@@ -1,4 +1,4 @@
-FROM php:8.1.17-fpm-alpine3.17
+FROM php:8.2-fpm-alpine
 COPY php.ini /usr/local/etc/php/
 
 # 必要なパッケージをインストール
@@ -9,7 +9,7 @@ RUN apk add --no-cache \
   unzip \
   curl \
   vim \
-  && docker-php-ext-install zip pdo_mysql sockets \
+  && docker-php-ext-install zip pdo_mysql \
   && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/bin --filename=composer \
   && composer self-update --2 \
   && echo 'export PATH="$PATH:$HOME/.composer/vendor/bin"' >> ~/.bashrc
@@ -19,4 +19,3 @@ COPY php.ini /usr/local/etc/php/conf.d/custom.ini
 
 # ワーキングディレクトリを設定
 WORKDIR /work/web
-
