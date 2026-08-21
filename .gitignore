@@ -1,3 +1,4 @@
 .history
 .DS_Store
 /docker/db-store
+/docker/db-store_bak_*
